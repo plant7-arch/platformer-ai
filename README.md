@@ -9,6 +9,7 @@
   <a href="https://docs.jax.dev/"><img src="https://img.shields.io/badge/JAX-Pure%20JAX%20PPO-A855F7" alt="Pure JAX PPO"></a>
   <a href="https://github.com/plant7-arch/platformer-ai/releases"><img src="https://img.shields.io/github/v/release/plant7-arch/platformer-ai" alt="Release"></a>
   <a href="LICENSE"><img src="https://img.shields.io/github/license/plant7-arch/platformer-ai" alt="License: MIT"></a>
+  <a href="https://github.com/plant7-arch/platformer-ai/actions/workflows/ci.yml"><img src="https://github.com/plant7-arch/platformer-ai/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
 </p>
 
 <div align="center">
