@@ -1,13 +1,25 @@
-# Platformer AI
+<div align="center">
 
-[![Python 3.12+](https://img.shields.io/badge/python-3.12%2B-3776AB?logo=python&logoColor=white)](https://www.python.org/)
-[![Pure JAX PPO](https://img.shields.io/badge/JAX-Pure%20JAX%20PPO-A855F7)](https://docs.jax.dev/)
-[![License: MIT](https://img.shields.io/github/license/plant7-arch/platformer-ai)](LICENSE)
-[![Release](https://img.shields.io/github/v/release/plant7-arch/platformer-ai)](https://github.com/plant7-arch/platformer-ai/releases)
+<h1>
+  <img src="docs/logo.png" height="44" align="absmiddle" alt="Platformer AI logo" />&nbsp; Platformer AI
+</h1>
 
-A small platformer written as pure JAX functions, plus PPO. Environment stepping, the policy, GAE, and optimizer updates all run inside **one jitted function on the GPU**: no game engine, no CPU round trips (the CPU only dispatches the update and reads back a few logging numbers). A pygame window lets you watch the trained agent, or press `Tab` to take over and play the same level yourself.
+<h3>Pure-JAX GPU Platformer &amp; PPO — ~600k steps/s on a Single GPU</h3>
+
+<p>
+  <a href="https://www.python.org/"><img src="https://img.shields.io/badge/python-3.12%2B-3776AB?logo=python&logoColor=white" alt="Python 3.12+"></a>
+  <a href="https://docs.jax.dev/"><img src="https://img.shields.io/badge/JAX-Pure%20JAX%20PPO-A855F7" alt="Pure JAX PPO"></a>
+  <a href="https://github.com/plant7-arch/platformer-ai/releases"><img src="https://img.shields.io/github/v/release/plant7-arch/platformer-ai" alt="Release"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/github/license/plant7-arch/platformer-ai" alt="License: MIT"></a>
+</p>
+
+<br />
 
 <img width="720" height="405" alt="demo" src="https://github.com/user-attachments/assets/bf31f4a4-9eee-4051-849b-1f69f926bd15" />
+
+</div>
+
+A small platformer written as pure JAX functions, plus PPO. Environment stepping, the policy, GAE, and optimizer updates all run inside **one jitted function on the GPU**: no game engine, no CPU round trips (the CPU only dispatches the update and reads back a few logging numbers). A pygame window lets you watch the trained agent, or press `Tab` to take over and play the same level yourself.
 
 ## Benchmarks & performance
 
