@@ -7,7 +7,7 @@
 
 A small platformer written as pure JAX functions, plus PPO. Environment stepping, the policy, GAE, and optimizer updates all run inside **one jitted function on the GPU**: no game engine, no CPU round trips (the CPU only dispatches the update and reads back a few logging numbers). A pygame window lets you watch the trained agent, or press `Tab` to take over and play the same level yourself.
 
-https://github.com/user-attachments/assets/f8b03fb4-9d99-433c-9b47-cff8f9d56673
+<img width="720" height="405" alt="demo" src="https://github.com/user-attachments/assets/bf31f4a4-9eee-4051-849b-1f69f926bd15" />
 
 ## Benchmarks & performance
 
