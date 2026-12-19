@@ -1,22 +1,18 @@
-<div align="center">
-  
-<h1>
+<h1 align="center">
   <img src="docs/logo.png" height="44" align="absmiddle" alt="Platformer AI logo" />&nbsp; Platformer AI
 </h1>
 
-<h3>Pure-JAX GPU Platformer &amp; PPO — ~600k steps/s on a Single GPU</h3>
+<h3 align="center">Pure-JAX GPU Platformer &amp; PPO — ~600k steps/s on a Single GPU</h3>
 
-<p>
+<p align="center">
   <a href="https://www.python.org/"><img src="https://img.shields.io/badge/python-3.12%2B-3776AB?logo=python&logoColor=white" alt="Python 3.12+"></a>
   <a href="https://docs.jax.dev/"><img src="https://img.shields.io/badge/JAX-Pure%20JAX%20PPO-A855F7" alt="Pure JAX PPO"></a>
   <a href="https://github.com/plant7-arch/platformer-ai/releases"><img src="https://img.shields.io/github/v/release/plant7-arch/platformer-ai" alt="Release"></a>
   <a href="LICENSE"><img src="https://img.shields.io/github/license/plant7-arch/platformer-ai" alt="License: MIT"></a>
 </p>
 
-<br />
-
-<img width="720" height="405" alt="demo" src="https://github.com/user-attachments/assets/bf31f4a4-9eee-4051-849b-1f69f926bd15" />
-
+<div align="center">
+  <img  width="720" height="405" alt="demo" src="https://github.com/user-attachments/assets/bf31f4a4-9eee-4051-849b-1f69f926bd15" />
 </div>
 
 <br />
