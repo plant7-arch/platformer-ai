@@ -18,7 +18,7 @@
 
 <br />
 
-A small platformer written as pure JAX functions, plus PPO. Environment stepping, the policy, GAE, and optimizer updates all run inside **one jitted function on the GPU**: no game engine, no CPU round trips (the CPU only dispatches the update and reads back a few logging numbers). A pygame window lets you watch the trained agent, or press `Tab` to take over and play the same level yourself.
+A platformer written as pure JAX functions, plus PPO. Environment stepping, the policy, GAE, and optimizer updates all run inside **one jitted function on the GPU**: no game engine, no CPU round trips (the CPU only dispatches the update and reads back a few logging numbers). A pygame window lets you watch the trained agent, or press `Tab` to take over and play the same level yourself.
 
 ## Benchmarks & performance
 
