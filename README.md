@@ -13,7 +13,7 @@
 </p>
 
 <div align="center">
-  <img  width="720" height="405" alt="demo" src="https://github.com/user-attachments/assets/bf31f4a4-9eee-4051-849b-1f69f926bd15" />
+  <img width="720" height="405" alt="Platformer AI demo" src="docs/demo.webp" />
 </div>
 
 <br />
