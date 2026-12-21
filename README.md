@@ -36,7 +36,7 @@ Full training recipe (~8 minutes total across 3 stages on an RTX 3050) and evalu
 
 ## Quick start
 
-Needs [uv](https://docs.astral.sh/uv/), which installs the Python version pinned in `.python-version`. The lockfile targets an NVIDIA GPU with CUDA 13 (`jax[cuda13]`); for CUDA 12 change the dependency in `pyproject.toml` to `jax[cuda12]`, for CPU only to plain `jax` (it works, just slower), and run `uv sync` again. (Left at `jax[cuda13]` on a machine without an NVIDIA GPU, everything still runs on the CPU, but every command first prints a long warning that CUDA could not be loaded.)
+Needs [uv](https://docs.astral.sh/uv/), which installs the Python version pinned in `.python-version`. The lockfile targets an NVIDIA GPU with CUDA 12 (`jax[cuda12]`, which also runs on CUDA 13 drivers); for CUDA 13 change the dependency in `pyproject.toml` to `jax[cuda13]`, for CPU only to plain `jax` (it works, just slower), and run `uv sync` again. (Left at `jax[cuda12]` on a machine without an NVIDIA GPU, everything still runs on the CPU, but every command first prints a long warning that CUDA could not be loaded.)
 
 ```bash
 git clone https://github.com/plant7-arch/platformer-ai.git
@@ -46,6 +46,7 @@ uv sync
 uv run python -m platformer_ai.viewer                 # watch the agent (the included one until you train your own; Tab: play yourself)
 uv run python -m platformer_ai.train                  # train your own on the built-in level: 25M steps, into a new runs/<date>_<time>/
 uv run python -m platformer_ai.runs                   # list the runs; the latest one is what viewer / play / evaluate use
+uv run python -m platformer_ai.evaluate --levels docs/levels/ --all   # score the policy on hand-crafted levels (or docs/builtin.txt)
 uv run pytest                                         # tests (about 5 minutes on the GPU, longer on the CPU, e.g. 8 on 2 cores)
 uv run python check_gpu.py                            # optional: does JAX see the GPU? (prints the devices, runs a matmul)
 ```
