@@ -1,4 +1,4 @@
-"""The level, as plain ASCII: the same layout as the original Godot level (70 x 10 tiles).
+"""The built-in level, as plain ASCII (70 x 10 tiles).
 
     #  solid tile                 -  one-way platform tile (stand on it; pass through from below/sides)
     o  coin                       G  goal (touch = win)
@@ -26,7 +26,7 @@ centre of the thing; row and column count from 1 like the error messages):
 Without a line: a platform moves DEFAULT_PLATFORM_TRAVEL tiles to the right, an enemy DEFAULT_ENEMY_REACH tiles each way.
 levelcheck.py makes sure every path is inside the map and free of tiles, coins, goal, spawn and other movers.
 
-Not in the original Godot level: the goal flag G (the original had no way to win).
+Goal flag G marks the win condition.
 The viewer draws terrain, backdrop and goal flag from this ASCII (terrain.py), so editing the level is enough.
 """
 import os
@@ -76,8 +76,8 @@ LABELS = [("Falling hurts...", 28.9, 7.9), ("Great Job!", 62.3, 0.3)]
 # --- moving platform / enemy / riding coin parameters (tiles, tiles per second) ---
 DEFAULT_PLATFORM_TRAVEL = 6.0   # a platform without a path line moves this far to the right of its start
 DEFAULT_ENEMY_REACH = 3.0       # an enemy without a path line patrols this far either way of its start
-PLATFORM_SPEED = 3.2         # Godot: 96 px/s = 6 tiles/s, scaled by our player speed (6) / Godot's (11.25)
-ENEMY_SPEED = 2.0            # Godot: 60 px/s = 3.75 tiles/s, same scaling
+PLATFORM_SPEED = 3.2         # tiles/s
+ENEMY_SPEED = 2.0            # tiles/s
 ENEMY_HALF_W, ENEMY_H = 0.375, 0.875      # hit box 12 x 14 px
 COIN_RADIUS = 0.3125                      # 5 px
 

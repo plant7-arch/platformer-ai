@@ -10,19 +10,19 @@ from platformer_ai import level as L
 from platformer_ai import terrain
 
 # ---- screen / world -----------------------------------------------------------------------
-SCREEN_W, SCREEN_H = 480, 270        # the Godot viewport (1920x1080 at zoom 4)
+SCREEN_W, SCREEN_H = 480, 270        # base viewport (1920x1080 at zoom 4)
 TILE = 16                            # pixels per tile in the art
 ORIGIN_TX, ORIGIN_TY = 10, 5         # our grid cell (0, 0) is tile (10, 5) of the original tilemaps
-CAM_OFFSET_Y = -4                    # Godot Camera2D offset
+CAM_OFFSET_Y = -4                    # vertical camera offset
 
 
 def cam_limit_bottom(rows: int) -> int:
-    """Godot's limit_bottom: a little below the map (270 for the original 10-row level)."""
+    """Bottom camera limit: a little below the map (270 for the built-in 10-row level)."""
     return (rows + ORIGIN_TY) * TILE + 30
 
 
 CAM_LIMIT_BOTTOM = cam_limit_bottom(L.H)
-CAM_SMOOTH = 5.0                     # Godot position_smoothing_speed (default)
+CAM_SMOOTH = 5.0                     # camera position smoothing speed
 SPRITE_OFFSET = {"player": (1, -12), "enemy": (0, -12)}      # sprite centre relative to the feet
 PLATFORM_SPRITE = (16, 0, 32, 9)     # region in platforms.png (x, y, w, h)
 PLATFORM_COLLIDER_H = 8
@@ -86,7 +86,7 @@ def facing_left(vx: float, was_left: bool) -> bool:
 
 # ---- camera ---------------------------------------------------------------------------------
 class Camera:
-    """Follows the player like the Godot Camera2D (offset, bottom limit, position smoothing)."""
+    """Follows the player with offset, bottom limit, and position smoothing."""
 
     def __init__(self):
         self.x = self.y = 0.0

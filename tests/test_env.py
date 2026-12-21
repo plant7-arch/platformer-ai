@@ -1,4 +1,4 @@
-"""Behaviour of the environment on the Godot-layout level.  Run: uv run pytest"""
+"""Behaviour of the environment on the built-in level.  Run: uv run pytest"""
 import functools
 
 import jax
@@ -50,9 +50,9 @@ def coin_index(x, y):
 
 
 # ---------------------------------------------------------------- level / observation
-def test_level_matches_godot_layout():
+def test_builtin_level_layout():
     assert (L.H, L.W) == (10, 70)
-    assert int(L.SOLID.sum()) == 177                       # collision tiles of the Godot level
+    assert int(L.SOLID.sum()) == 177                       # solid collision tiles in the built-in level
     assert int(L.ONEWAY.sum()) == 2 and L.N_COINS == 9
     assert (L.PLAT_X_MIN[0], L.PLAT_X_MAX[0], L.PLAT_TOP[0], L.PLAT_HALF[0]) == (28.0, 34.0, 7.0, 1.0)
     assert (L.ENEMY_X[0], L.ENEMY_Y[0]) == (48.5, 7.0)

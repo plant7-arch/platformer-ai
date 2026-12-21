@@ -2,16 +2,16 @@
 
 This guide describes the game physics and observation space, how to edit and validate ASCII levels, and how to train/evaluate across multiple levels simultaneously.
 
-## The game (ported from the original Godot level)
+## The built-in level
 
-* **Level**: the 70 x 10 tile collision map of the Godot project, as ASCII in `level.py` (the 3 nearly flat slope tiles became flat solid tiles).
+* **Level**: the 70 x 10 tile collision map stored as ASCII in `level.py`
 * **Player**: a 0.6 x 0.8 box. Run left/right at 6 tiles/s, jump with the feet rising about 2.2 tiles and covering about 4 tiles of run (only from the ground or a platform). Units are tiles; one env step = 1/30 s.
 * **Actions (6)**: horizontal `[none, left, right][a % 3]`, jump when `a >= 3`.
 * **One-way platforms** (in the built-in level): a static one (spawn drops onto it; it is out of reach from the ground) and a moving one that ferries the player across the 8-tile pit while carrying whoever stands on it. A level may have any number of moving platforms (also none).
 * **Enemies**: each patrols between its own two x limits (given in the level; a wall inside the path is reported as an error), touch = death. A level may have any number of them (also none). One standing on a platform walks on it and is carried along by it.
 * **Coins**: 9 (8 on the map, 1 of them sitting on the moving platform), circles with the original 5 px radius. Only coins drawn in the map exist; an `o` right above a moving platform sticks to it.
 * **Goal**: a flag at the far right. The original level had no way to win; this is the one addition.
-* **Speeds**: our player is slower than the Godot one (6 vs 11.25 tiles/s), so the platform and the enemy were scaled by the same factor (3.2 and 2.0 tiles/s); relative timing is preserved.
+* **Speeds**: player runs at 6 tiles/s; moving platform and enemy run at 3.2 and 2.0 tiles/s to preserve relative timing.
 * **Reward**: +1 coin, +5 goal (ends the episode), -1 death by pit or enemy (ends the episode). Max return is 9 coins + 5 = 14. A scripted bot that waits for the ferry and hops the enemy scores 12.
 * Episode is cut at 900 steps and treated as truncation (PPO bootstraps from the last state's value).
 * **Observation (778 floats)**: 9 x 17 tile window around the player with 5 channels (solid, one-way / moving platform, coin, goal, enemy) plus 13 scalars: velocity, on-floor, sub-tile position, progress, time used, and relative position + direction of the *nearest* enemy and of the *nearest* moving platform (the window shows all of them; with none in the level these scalars read "far away, standing still"). The size is the same for every level, so a policy file fits any level and any enemy / platform count.

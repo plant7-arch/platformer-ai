@@ -15,8 +15,7 @@ from platformer_ai import level as L
 from platformer_ai import terrain
 from platformer_ai import viewlogic as V
 
-CLEAR = (77, 77, 77)                 # Godot's default clear colour, shown where no tile is drawn
-
+CLEAR = (77, 77, 77)                 # default background clear colour, shown where no tile is drawn
 
 def load_rgba(path: Path) -> np.ndarray:
     return np.asarray(Image.open(path).convert("RGBA"), dtype=np.uint8)
