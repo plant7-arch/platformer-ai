@@ -41,7 +41,7 @@ Full training recipe (~8 minutes total across 3 stages on an RTX 3050) and evalu
 
 <a href="https://colab.research.google.com/github/plant7-arch/platformer-ai/blob/main/notebooks/quickstart.ipynb"><img src="https://colab.research.google.com/assets/colab-badge.svg" alt="Open In Colab"></a>
 
-Click the badge and run **Runtime → Run all** to train 25M steps in ~1 minute on a free T4 GPU, evaluate on `docs/levels/`, and watch a rendered rollout clip inline.
+Click the badge and run **Runtime → Run all** to train 25M steps in ~1-1.5 minute on a free T4 GPU, evaluate on `docs/levels/`, and watch a rendered rollout clip inline.
 
 ### Local installation
 
