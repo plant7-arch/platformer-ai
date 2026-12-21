@@ -10,6 +10,7 @@
   <a href="https://github.com/plant7-arch/platformer-ai/releases"><img src="https://img.shields.io/github/v/release/plant7-arch/platformer-ai" alt="Release"></a>
   <a href="LICENSE"><img src="https://img.shields.io/github/license/plant7-arch/platformer-ai" alt="License: MIT"></a>
   <a href="https://github.com/plant7-arch/platformer-ai/actions/workflows/ci.yml"><img src="https://github.com/plant7-arch/platformer-ai/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
+  <a href="https://colab.research.google.com/github/plant7-arch/platformer-ai/blob/main/notebooks/quickstart.ipynb"><img src="https://colab.research.google.com/assets/colab-badge.svg" alt="Open In Colab"></a>
 </p>
 
 <div align="center">
@@ -35,6 +36,14 @@ A platformer written as pure JAX functions, plus PPO. Environment stepping, the 
 Full training recipe (~8 minutes total across 3 stages on an RTX 3050) and evaluation commands are in [docs/training.md](docs/training.md).
 
 ## Quick start
+
+**Try in the browser (free T4 GPU, no local setup):**
+
+<a href="https://colab.research.google.com/github/plant7-arch/platformer-ai/blob/main/notebooks/quickstart.ipynb"><img src="https://colab.research.google.com/assets/colab-badge.svg" alt="Open In Colab"></a>
+
+Click the badge and run **Runtime → Run all** to train 25M steps in ~1 minute on a free T4 GPU, evaluate on `docs/levels/`, and watch a rendered rollout clip inline.
+
+### Local installation
 
 Needs [uv](https://docs.astral.sh/uv/), which installs the Python version pinned in `.python-version`. The lockfile targets an NVIDIA GPU with CUDA 12 (`jax[cuda12]`, which also runs on CUDA 13 drivers); for CUDA 13 change the dependency in `pyproject.toml` to `jax[cuda13]`, for CPU only to plain `jax` (it works, just slower), and run `uv sync` again. (Left at `jax[cuda12]` on a machine without an NVIDIA GPU, everything still runs on the CPU, but every command first prints a long warning that CUDA could not be loaded.)
 
