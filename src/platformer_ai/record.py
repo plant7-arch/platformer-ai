@@ -77,6 +77,7 @@ def record(args: argparse.Namespace) -> Path:
     obs = E.observe(state)
 
     # Warm up JIT
+    print(f"compiling env & policy ({watch.path.parent.name}/{watch.path.name})...", flush=True)
     step(state, 0)
     act(watch.params, obs, key)
 
@@ -103,6 +104,8 @@ def record(args: argparse.Namespace) -> Path:
     dt = 1.0 / args.fps
     now, acc = 0.0, 0.0
     ep_done = 0
+    frames_written = 0
+    report_every = args.fps * 3
 
     proc = None
     pil_frames: list[Image.Image] = []
@@ -113,12 +116,13 @@ def record(args: argparse.Namespace) -> Path:
                 "-f", "rawvideo", "-vcodec", "rawvideo",
                 "-s", f"{w}x{h}", "-pix_fmt", "rgb24", "-r", str(args.fps),
                 "-i", "-",
-                "-c:v", "libx264", "-pix_fmt", "yuv420p", "-movflags", "+faststart",
+                "-c:v", "libx264", "-preset", "veryfast", "-pix_fmt", "yuv420p", "-movflags", "+faststart",
                 str(out_path),
             ],
             stdin=subprocess.PIPE,
         )
 
+    print(f"recording {args.episodes} episode(s) at {args.fps} fps ({w}x{h})...", flush=True)
     try:
         while True:
             if now >= hold_until:
@@ -147,6 +151,11 @@ def record(args: argparse.Namespace) -> Path:
                         hold_until = now + BANNER_SECONDS
                         ep_done += 1
                         acc = 0.0
+                        print(
+                            f"  episode {ep_done}/{args.episodes}: {banner.lower()} "
+                            f"({prev.coins}/{L.N_COINS} coins, {now:.1f}s)",
+                            flush=True,
+                        )
 
             frozen = now < hold_until
             alpha = 1.0 if frozen else acc / E.DT
@@ -201,6 +210,9 @@ def record(args: argparse.Namespace) -> Path:
                 assert proc is not None and proc.stdin is not None
                 proc.stdin.write(rgb)
 
+            frames_written += 1
+            if frames_written % report_every == 0:
+                print(f"  rendered {now:.1f}s ({frames_written} frames)...", flush=True)
             now += dt
     finally:
         pygame.quit()
@@ -216,7 +228,7 @@ def record(args: argparse.Namespace) -> Path:
             duration=round(1000 / args.fps), loop=0,
         )
 
-    print(f"saved {ep_done} episode(s) to {out_path} ({now:.1f}s @ {args.fps} fps)")
+    print(f"saved {ep_done} episode(s) to {out_path} ({now:.1f}s @ {args.fps} fps)", flush=True)
     return out_path
 
 
