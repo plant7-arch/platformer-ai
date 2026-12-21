@@ -14,7 +14,7 @@
 </p>
 
 <div align="center">
-  <img width="720" height="405" alt="Platformer AI demo" src="docs/demo.webp" />
+  <img width="720" height="404" alt="Platformer AI demo" src="docs/demo.webp" />
 </div>
 
 <br />
