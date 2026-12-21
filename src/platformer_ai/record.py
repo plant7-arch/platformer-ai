@@ -56,8 +56,9 @@ def record(args: argparse.Namespace) -> Path:
     out_path = Path(args.out)
     out_path.parent.mkdir(parents=True, exist_ok=True)
     ext = out_path.suffix.lower()
-    use_pillow = ext in {".webp", ".gif"}
-    if not use_pillow and shutil.which("ffmpeg") is None:
+    has_ffmpeg = shutil.which("ffmpeg") is not None
+    use_pillow = ext == ".gif" or (ext == ".webp" and not has_ffmpeg)
+    if not use_pillow and not has_ffmpeg:
         raise SystemExit("ffmpeg not found on PATH; install ffmpeg or use --out rollout.webp")
 
     assets = scene.load_assets(args.assets, args.theme, not args.no_decor)
@@ -116,7 +117,11 @@ def record(args: argparse.Namespace) -> Path:
                 "-f", "rawvideo", "-vcodec", "rawvideo",
                 "-s", f"{w}x{h}", "-pix_fmt", "rgb24", "-r", str(args.fps),
                 "-i", "-",
-                "-c:v", "libx264", "-preset", "veryfast", "-pix_fmt", "yuv420p", "-movflags", "+faststart",
+                *(
+                    ["-c:v", "libwebp", "-pix_fmt", "bgra", "-lossless", "1", "-compression_level", "4", "-loop", "0"]
+                    if ext == ".webp"
+                    else ["-c:v", "libx264", "-preset", "veryfast", "-pix_fmt", "yuv420p", "-movflags", "+faststart"]
+                ),
                 str(out_path),
             ],
             stdin=subprocess.PIPE,
@@ -225,7 +230,7 @@ def record(args: argparse.Namespace) -> Path:
     if use_pillow and pil_frames:
         pil_frames[0].save(
             out_path, save_all=True, append_images=pil_frames[1:],
-            duration=round(1000 / args.fps), loop=0,
+            duration=round(1000 / args.fps), loop=0, lossless=(ext == ".webp"),
         )
 
     print(f"saved {ep_done} episode(s) to {out_path} ({now:.1f}s @ {args.fps} fps)", flush=True)
