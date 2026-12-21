@@ -107,4 +107,4 @@ check_gpu.py        prints the JAX devices and runs one matmul: is the GPU used?
 
 - **Code:** [MIT](LICENSE).
 - **Art and fonts:** [Brackeys Platformer Bundle](https://brackeysgames.itch.io/brackeys-platformer-bundle), CC0.
-- The level layout and mechanics were ported from [my earlier Godot version](https://github.com/plant7-arch/Godot-AI) of this project.
+  
