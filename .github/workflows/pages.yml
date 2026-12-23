@@ -40,8 +40,7 @@ jobs:
             const html = fs.readFileSync("_site/index.html", "utf8");
             const script = html.match(/<script>([\s\S]*?)<\/script>/)[1];
             const core = script.slice(0, script.indexOf("// ==================== WEB AUDIO SFX"));
-            const mod = new Function(core + "
-return { PRESETS, parseAndCheck, createInitialState, observeState, forwardPolicy, chooseAction, stepSim };")();
+            const mod = new Function(core + "; return { PRESETS, parseAndCheck, createInitialState, observeState, forwardPolicy, chooseAction, stepSim };")();
             const rep = mod.parseAndCheck(mod.PRESETS.builtin);
             if (!rep.ok) throw new Error("Builtin level invalid");
             const st = mod.createInitialState(rep.level);
