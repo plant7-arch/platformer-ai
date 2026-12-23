@@ -1,34 +1,34 @@
-&lt;h1 align=&quot;center&quot;&gt;
-  &lt;img src=&quot;docs/logo.png&quot; height=&quot;44&quot; align=&quot;absmiddle&quot; alt=&quot;Platformer AI logo&quot; /&gt;&amp;nbsp; Platformer AI
-&lt;/h1&gt;
+<h1 align="center">
+  <img src="docs/logo.png" height="44" align="absmiddle" alt="Platformer AI logo" />&nbsp; Platformer AI
+</h1>
 
-&lt;h3 align=&quot;center&quot;&gt;Pure-JAX GPU Platformer &amp;amp; PPO — ~600k steps/s on a Single GPU&lt;/h3&gt;
+<h3 align="center">Pure-JAX GPU Platformer &amp; PPO — ~600k steps/s on a Single GPU</h3>
 
-&lt;p align=&quot;center&quot;&gt;
-  &lt;a href=&quot;https://plant7-arch.github.io/platformer-ai/&quot;&gt;&lt;img src=&quot;https://img.shields.io/badge/Live_Editor-Try_in_Browser-c724c4?style=flat&amp;logo=googlechrome&amp;logoColor=white&quot; alt=&quot;Live Editor&quot; /&gt;&lt;/a&gt;
-  &lt;a href=&quot;https://colab.research.google.com/github/plant7-arch/platformer-ai/blob/main/notebooks/quickstart.ipynb&quot;&gt;&lt;img src=&quot;https://colab.research.google.com/assets/colab-badge.svg&quot; alt=&quot;Open In Colab&quot; /&gt;&lt;/a&gt;
-  &lt;a href=&quot;https://docs.jax.dev/&quot;&gt;&lt;img src=&quot;https://img.shields.io/badge/PPO-Pure_JAX-8B5CF6?style=flat&amp;logo=python&amp;logoColor=white&quot; alt=&quot;Pure JAX PPO&quot; /&gt;&lt;/a&gt;
-  &lt;a href=&quot;https://www.python.org/&quot;&gt;&lt;img src=&quot;https://img.shields.io/badge/Python-3.12%2B-3776AB?style=flat&amp;logo=python&amp;logoColor=white&quot; alt=&quot;Python 3.12+&quot; /&gt;&lt;/a&gt;
-&lt;/p&gt;
+<p align="center">
+  <a href="https://plant7-arch.github.io/platformer-ai/"><img src="https://img.shields.io/badge/Live_Editor-Try_in_Browser-c724c4?style=flat&logo=googlechrome&logoColor=white" alt="Live Editor" /></a>
+  <a href="https://colab.research.google.com/github/plant7-arch/platformer-ai/blob/main/notebooks/quickstart.ipynb"><img src="https://colab.research.google.com/assets/colab-badge.svg" alt="Open In Colab" /></a>
+  <a href="https://docs.jax.dev/"><img src="https://img.shields.io/badge/PPO-Pure_JAX-8B5CF6?style=flat&logo=python&logoColor=white" alt="Pure JAX PPO" /></a>
+  <a href="https://www.python.org/"><img src="https://img.shields.io/badge/Python-3.12%2B-3776AB?style=flat&logo=python&logoColor=white" alt="Python 3.12+" /></a>
+</p>
 
-&lt;p align=&quot;center&quot;&gt;
-  &lt;a href=&quot;https://github.com/plant7-arch/platformer-ai/releases&quot;&gt;&lt;img src=&quot;https://img.shields.io/github/v/release/plant7-arch/platformer-ai&quot; alt=&quot;Release&quot; /&gt;&lt;/a&gt;
-  &lt;a href=&quot;LICENSE&quot;&gt;&lt;img src=&quot;https://img.shields.io/github/license/plant7-arch/platformer-ai&quot; alt=&quot;License: MIT&quot; /&gt;&lt;/a&gt;
-  &lt;a href=&quot;https://github.com/plant7-arch/platformer-ai/actions/workflows/ci.yml&quot;&gt;&lt;img src=&quot;https://github.com/plant7-arch/platformer-ai/actions/workflows/ci.yml/badge.svg&quot; alt=&quot;CI&quot; /&gt;&lt;/a&gt;
-  &lt;a href=&quot;https://github.com/plant7-arch/platformer-ai/actions/workflows/pages.yml&quot;&gt;&lt;img src=&quot;https://github.com/plant7-arch/platformer-ai/actions/workflows/pages.yml/badge.svg&quot; alt=&quot;Deploy Pages&quot; /&gt;&lt;/a&gt;
-&lt;/p&gt;
+<p align="center">
+  <a href="https://github.com/plant7-arch/platformer-ai/releases"><img src="https://img.shields.io/github/v/release/plant7-arch/platformer-ai" alt="Release" /></a>
+  <a href="LICENSE"><img src="https://img.shields.io/github/license/plant7-arch/platformer-ai" alt="License: MIT" /></a>
+  <a href="https://github.com/plant7-arch/platformer-ai/actions/workflows/ci.yml"><img src="https://github.com/plant7-arch/platformer-ai/actions/workflows/ci.yml/badge.svg" alt="CI" /></a>
+  <a href="https://github.com/plant7-arch/platformer-ai/actions/workflows/pages.yml"><img src="https://github.com/plant7-arch/platformer-ai/actions/workflows/pages.yml/badge.svg" alt="Deploy Pages" /></a>
+</p>
 
-&lt;div align=&quot;center&quot;&gt;
-  &lt;a href=&quot;https://plant7-arch.github.io/platformer-ai/&quot;&gt;
-    &lt;img width=&quot;720&quot; height=&quot;404&quot; alt=&quot;Platformer AI demo&quot; src=&quot;docs/demo.webp&quot; /&gt;
-  &lt;/a&gt;
-&lt;/div&gt;
+<div align="center">
+  <a href="https://plant7-arch.github.io/platformer-ai/">
+    <img width="720" height="404" alt="Platformer AI demo" src="docs/demo.webp" />
+  </a>
+</div>
 
-&lt;p align=&quot;center&quot;&gt;
-  &lt;em&gt;Pretrained PPO agent on moving platforms and patrolling enemies. &lt;a href=&quot;https://plant7-arch.github.io/platformer-ai/&quot;&gt;Edit levels live in your browser.&lt;/a&gt;&lt;/em&gt;
-&lt;/p&gt;
+<p align="center">
+  <em>Pretrained PPO agent on moving platforms and patrolling enemies. <a href="https://plant7-arch.github.io/platformer-ai/">Edit levels live in your browser.</a></em>
+</p>
 
-&lt;br /&gt;
+<br />
 
 A platformer written as pure JAX functions, plus PPO. Environment stepping, the policy, GAE, and optimizer updates all run inside **one jitted function on the GPU**: no game engine, no CPU round trips (the CPU only dispatches the update and reads back a few logging numbers). You can edit levels and watch the pretrained policy play them in your browser or locally with `python -m platformer_ai.editor`, or open the pygame viewer and press `Tab` to play the level yourself.
 
@@ -44,25 +44,25 @@ A platformer written as pure JAX functions, plus PPO. Environment stepping, the 
 | 60 held-out procedural levels (`gen_t3/test/` = `gen/test/`, 50 episodes each) | **97%** (Tier 3: **95%**) |
 | 120 unseen freshly generated levels (`--seed 777 --train 0 --test 120 --test-seed 4242`, 30 eps each) | **97%** (Tier 3: **95%**) |
 
-Full training recipe (~8 minutes total across 3 stages on an RTX 3050) and evaluation commands are in [docs/training.md](https://www.google.com/search?q=docs%2Ftraining.md).
+Full training recipe (~8 minutes total across 3 stages on an RTX 3050) and evaluation commands are in [docs/training.md](docs/training.md).
 
 ## Quick start
 
 ### Try the live editor in your browser
 
-&lt;a href=&quot;https://plant7-arch.github.io/platformer-ai/&quot;&gt;&lt;img src=&quot;https://img.shields.io/badge/Live_Editor-Try_in_Browser-c724c4?style=flat&amp;logo=googlechrome&amp;logoColor=white&quot; alt=&quot;Live Editor&quot; /&gt;&lt;/a&gt;
+<a href="https://plant7-arch.github.io/platformer-ai/"><img src="https://img.shields.io/badge/Live_Editor-Try_in_Browser-c724c4?style=flat&logo=googlechrome&logoColor=white" alt="Live Editor" /></a>
 
 Pause (`Space`) to paint or erase tiles (`#`, `-`, `o`, `M`, `E`, `G`, `P`), edit enemy and moving-platform paths, switch between `Live+Anchors` and `Blueprint` views, or import and export ASCII `.txt` levels. Unpause to watch the pretrained PPO policy play your level live, with action probabilities and value estimates updated every step. Everything runs locally in the browser, with nothing to install.
 
 ### Train in the browser (free Colab T4 GPU)
 
-&lt;a href=&quot;https://colab.research.google.com/github/plant7-arch/platformer-ai/blob/main/notebooks/quickstart.ipynb&quot;&gt;&lt;img src=&quot;https://colab.research.google.com/assets/colab-badge.svg&quot; alt=&quot;Open In Colab&quot; /&gt;&lt;/a&gt;
+<a href="https://colab.research.google.com/github/plant7-arch/platformer-ai/blob/main/notebooks/quickstart.ipynb"><img src="https://colab.research.google.com/assets/colab-badge.svg" alt="Open In Colab" /></a>
 
 Click the badge and run **Runtime → Run all** to train 25M steps in ~1–1.5 minutes on a free T4 GPU, evaluate on `docs/levels/`, and watch a rendered rollout clip inline.
 
 ### Local installation
 
-Needs [uv](https://www.google.com/search?q=https%3A%2F%2Fdocs.astral.sh%2Fuv%2F), which installs the Python version pinned in `.python-version`. The lockfile targets an NVIDIA GPU with CUDA 12 (`jax[cuda12]`, which also runs on CUDA 13 drivers); for CUDA 13 change the dependency in `pyproject.toml` to `jax[cuda13]`, for CPU only to plain `jax` (it works, just slower), and run `uv sync` again. (Left at `jax[cuda12]` on a machine without an NVIDIA GPU, everything still runs on the CPU, but every command first prints a long warning that CUDA could not be loaded.)
+Needs [uv](https://docs.astral.sh/uv/), which installs the Python version pinned in `.python-version`. The lockfile targets an NVIDIA GPU with CUDA 12 (`jax[cuda12]`, which also runs on CUDA 13 drivers); for CUDA 13 change the dependency in `pyproject.toml` to `jax[cuda13]`, for CPU only to plain `jax` (it works, just slower), and run `uv sync` again. (Left at `jax[cuda12]` on a machine without an NVIDIA GPU, everything still runs on the CPU, but every command first prints a long warning that CUDA could not be loaded.)
 
 ```bash
 git clone https://github.com/plant7-arch/platformer-ai.git
@@ -98,9 +98,9 @@ If you run out of GPU memory, lower `--num-envs` (default `1024`). On a laptop, 
 
 | Guide | What it covers |
 | :--- | :--- |
-| [docs/training.md](https://www.google.com/search?q=docs%2Ftraining.md) | Training flags, reading logs & `-v` verbosity, managing/resuming runs, live viewer/play controls, policy evaluation, reproducing `runs/pretrained/`, and extending the codebase |
-| [docs/level-format.md](https://www.google.com/search?q=docs%2Flevel-format.md) | Game physics & 778-float observation space, ASCII level syntax, `levelcheck.py` validation, moving platform/enemy path rules, and multi-level training API |
-| [docs/levelgen.md](https://www.google.com/search?q=docs%2Flevelgen.md) | 3-tier procedural level generator, beam-search beatability verification (`levelplan`), TOML/CLI shaping options, `tier3_drill.toml`, and adaptive `--curriculum` training |
+| [docs/training.md](docs/training.md) | Training flags, reading logs & `-v` verbosity, managing/resuming runs, live viewer/play controls, policy evaluation, reproducing `runs/pretrained/`, and extending the codebase |
+| [docs/level-format.md](docs/level-format.md) | Game physics & 778-float observation space, ASCII level syntax, `levelcheck.py` validation, moving platform/enemy path rules, and multi-level training API |
+| [docs/levelgen.md](docs/levelgen.md) | 3-tier procedural level generator, beam-search beatability verification (`levelplan`), TOML/CLI shaping options, `tier3_drill.toml`, and adaptive `--curriculum` training |
 | [CHANGELOG.md](CHANGELOG.md) | Version history (version is in `pyproject.toml` and printed in the `uv run pytest` header) |
 
 ## Project layout
@@ -139,5 +139,5 @@ check_gpu.py        prints the JAX devices and runs one matmul: is the GPU used?
 
 ## Credits and license
 
-- **Code:** [MIT](https://www.google.com/search?q=LICENSE).
-- **Art and fonts:** [Brackeys Platformer Bundle](https://www.google.com/search?q=https%3A%2F%2Fbrackeysgames.itch.io%2Fbrackeys-platformer-bundle), CC0.
+- **Code:** [MIT](LICENSE).
+- **Art and fonts:** [Brackeys Platformer Bundle](https://brackeysgames.itch.io/brackeys-platformer-bundle), CC0.
