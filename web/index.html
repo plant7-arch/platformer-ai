@@ -736,6 +736,33 @@
       padding: 3px 6px;
     }
   }
+  .github-star-btn {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    padding: 9px 12px;
+    margin-top: auto;
+    flex-shrink: 0;
+    background: #eceef1;
+    color: #111317;
+    border: 1px solid #d4d8de;
+    font-family: var(--sans);
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.01em;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background 0.12s ease;
+  }
+  .github-star-btn:hover {
+    background: #ffffff;
+  }
+  .github-star-btn .gh-arrow {
+    font-size: 13px;
+    line-height: 1;
+    color: #111317;
+  }
 </style>
 </head>
 <body>
@@ -922,6 +949,10 @@
       <div><strong>Ctrl/Shift+drag</strong> or <strong>Pan</strong>: pan map</div>
       <div><strong>Scroll</strong>: zoom · <strong>Minimap</strong>: jump</div>
     </div>
+    <a class="github-star-btn" href="https://github.com/plant7-arch/platformer-ai" target="_blank" rel="noopener noreferrer" title="Star plant7-arch/platformer-ai on GitHub">
+      <span>Star on GitHub</span>
+      <span class="gh-arrow" aria-hidden="true">↗</span>
+    </a>
   </aside>
 
   <main class="stage-wrap">
