@@ -763,6 +763,30 @@
     line-height: 1;
     color: #111317;
   }
+  .audio-hint {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background: rgba(12, 13, 16, 0.88);
+    border: 1px solid var(--border-strong);
+    padding: 4px 9px;
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--muted);
+    cursor: pointer;
+    display: none;
+    z-index: 6;
+  }
+  .audio-hint.show { display: block; }
+  .audio-hint:hover { border-color: var(--text); color: var(--text); }
+  @media (max-width: 820px) {
+    .audio-hint {
+      top: 6px;
+      right: 6px;
+      font-size: 10px;
+      padding: 3px 6px;
+    }
+  }
 </style>
 </head>
 <body>
@@ -959,6 +983,7 @@
     <div class="canvas-host" id="canvasHost">
       <canvas id="gameCanvas"></canvas>
       <div class="status-banner" id="statusBanner">AI RUNNING · LIVE MUTATE</div>
+      <div class="audio-hint" id="audioHint" title="Browser autoplay policy requires one click or key press to enable sound">CLICK ANYWHERE FOR SOUND</div>
       <div class="touch-pad" id="touchPad">
         <div class="touch-group">
           <button class="touch-btn" id="tLeft">◀</button>
@@ -1848,11 +1873,48 @@ function stepSim(lv, st, action) {
 // ==================== WEB AUDIO SFX (SYNTHESIZED, MUTE TOGGLE) ====================
 let audioCtx = null;
 let sfxEnabled = true;
+function updateAudioHint() {
+  const hint = document.getElementById("audioHint");
+  if (!hint) return;
+  const blocked = sfxEnabled && (!audioCtx || audioCtx.state !== "running");
+  hint.classList.toggle("show", blocked);
+}
+function ensureAudioCtx() {
+  if (!audioCtx) {
+    const Ctx = window.AudioContext || window.webkitAudioContext;
+    if (!Ctx) return null;
+    audioCtx = new Ctx();
+    audioCtx.onstatechange = updateAudioHint;
+  }
+  return audioCtx;
+}
+function unlockAudio() {
+  if (!sfxEnabled) { updateAudioHint(); return; }
+  const ctx = ensureAudioCtx();
+  if (!ctx) return;
+  if (ctx.state === "suspended") {
+    ctx.resume().then(updateAudioHint).catch(() => {});
+  } else {
+    updateAudioHint();
+  }
+  if (ctx.state === "running") {
+    window.removeEventListener("pointerdown", unlockAudio, true);
+    window.removeEventListener("keydown", unlockAudio, true);
+    window.removeEventListener("touchstart", unlockAudio, true);
+  }
+}
+window.addEventListener("pointerdown", unlockAudio, { capture: true, passive: true });
+window.addEventListener("keydown", unlockAudio, { capture: true, passive: true });
+window.addEventListener("touchstart", unlockAudio, { capture: true, passive: true });
 function playSfx(type) {
   if (!sfxEnabled) return;
   try {
-    if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-    if (audioCtx.state === "suspended") audioCtx.resume();
+    const ctx = ensureAudioCtx();
+    if (!ctx) return;
+    if (ctx.state !== "running") {
+      updateAudioHint();
+      return;
+    }
     const now = audioCtx.currentTime;
     const osc = audioCtx.createOscillator();
     const gain = audioCtx.createGain();
@@ -3360,6 +3422,8 @@ document.getElementById("btnMute").addEventListener("click", () => {
   const btn = document.getElementById("btnMute");
   btn.textContent = sfxEnabled ? "SFX: On" : "SFX: Off";
   btn.classList.toggle("active", sfxEnabled);
+  if (sfxEnabled) unlockAudio();
+  else updateAudioHint();
 });
 
 // ASCII Modal
@@ -3534,6 +3598,8 @@ window.onload = () => {
     document.getElementById("zoomLabel").textContent = zoom.toFixed(1) + "×";
   }
   initCustomDropdowns();
+  ensureAudioCtx();
+  updateAudioHint();
   resizeCanvases();
   loadSprites(() => {
     loadFromAscii(PRESETS.builtin, true, false);
