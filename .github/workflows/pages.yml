@@ -1,0 +1,69 @@
+name: Deploy Live Platform Editor to GitHub Pages
+
+on:
+  push:
+    branches: ["main"]
+    paths:
+      - "web/**"
+      - "runs/pretrained/params.msgpack"
+      - "scripts/export_web_policy.py"
+      - ".github/workflows/pages.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/configure-pages@v5
+
+      - name: Assemble site & sync pretrained weights
+        run: |
+          mkdir -p _site
+          cp -r web/* _site/
+          python3 scripts/export_web_policy.py runs/pretrained/params.msgpack _site/index.html
+
+      - name: Verify JS policy & physics smoke test
+        run: |
+          node -e '
+            const fs = require("fs");
+            const html = fs.readFileSync("_site/index.html", "utf8");
+            const script = html.match(/<script>([\s\S]*?)<\/script>/)[1];
+            const core = script.slice(0, script.indexOf("// ==================== WEB AUDIO SFX"));
+            const mod = new Function(core + "
+return { PRESETS, parseAndCheck, createInitialState, observeState, forwardPolicy, chooseAction, stepSim };")();
+            const rep = mod.parseAndCheck(mod.PRESETS.builtin);
+            if (!rep.ok) throw new Error("Builtin level invalid");
+            const st = mod.createInitialState(rep.level);
+            while (!st.done && st.t < 900) {
+              const { obs } = mod.observeState(rep.level, st);
+              const { logits, probs } = mod.forwardPolicy(obs);
+              mod.stepSim(rep.level, st, mod.chooseAction(logits, probs, false));
+            }
+            console.log(`Smoke test: ${st.outcome} in ${st.t} steps, coins=${st.epCoins}/${rep.level.coins.length}`);
+            if (st.outcome !== "win") process.exit(1);
+          '
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+  deploy:
+    needs: build
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
